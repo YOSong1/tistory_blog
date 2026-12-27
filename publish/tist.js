@@ -9,12 +9,14 @@ await z(700);
 if(B('취소')&&document.querySelector('.box_thumb')){const x=[...document.querySelectorAll('.box_thumb button')].find(b=>/삭제/.test(b.textContent));if(x){x.click();await z(600)}B('취소').click();await z(900)}
 const cb=document.querySelector('#category-btn');
 if(!cb.textContent.includes(cat)){cb.click();await z(400);[...document.querySelectorAll('[id^=category-item]')].find(e=>e.textContent.trim().replace(/^- /,'')===cat).click();await z(300)}
+// '#코스피'가 '#코스피전망'에 걸리지 않도록 줄 단위로 똑같은지 본다.
+const hasTag=t=>document.body.innerText.split(/\s+/).includes('#'+t);
 const tg=document.querySelector('#tagText');
-for(const t of d.tags){if(document.body.innerText.includes('#'+t))continue;tg.focus();set(tg,t);await z(150);tg.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',code:'Enter',keyCode:13,which:13,bubbles:true}));await z(250)}
+for(const t of d.tags){if(hasTag(t))continue;tg.focus();set(tg,t);await z(150);tg.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',code:'Enter',keyCode:13,which:13,bubbles:true}));await z(250)}
 if(!CM()){const oc=window.confirm;window.confirm=()=>true;document.querySelector('#editor-mode-layer-btn-open').click();await z(500);document.querySelector('#editor-mode-html').click();await z(1800);window.confirm=oc}
 const t=[...document.querySelectorAll('textarea')].find(x=>/제목/.test(x.placeholder)&&x.offsetHeight);set(t,d.title);await z(300);
 const cm=CM();cm.focus();cm.execCommand('selectAll');cm.replaceSelection(d.body,'end','paste');await z(500);
-const tags=d.tags.every(x=>document.body.innerText.includes('#'+x));
+const tags=d.tags.every(hasTag);
 B('완료').click();await z(1500);
 const src=d.body.match(/src="([^"]*)"/g).map(s=>s.slice(5,-1))[1];
 const dt=new DataTransfer();dt.items.add(new File([await(await fetch(src)).blob()],src.split('/').pop(),{type:'image/png'}));
