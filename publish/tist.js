@@ -9,8 +9,8 @@ await z(700);
 if(B('취소')&&document.querySelector('.box_thumb')){const x=[...document.querySelectorAll('.box_thumb button')].find(b=>/삭제/.test(b.textContent));if(x){x.click();await z(600)}B('취소').click();await z(900)}
 const cb=document.querySelector('#category-btn');
 if(!cb.textContent.includes(cat)){cb.click();await z(400);[...document.querySelectorAll('[id^=category-item]')].find(e=>e.textContent.trim().replace(/^- /,'')===cat).click();await z(300)}
-// '#코스피'가 '#코스피전망'에 걸리지 않도록 줄 단위로 똑같은지 본다.
-const hasTag=t=>document.body.innerText.split(/\s+/).includes('#'+t);
+// '#코스피'가 '#코스피전망'에 걸리지 않도록 태그 칸에서 똑같은지 본다.
+const hasTag=t=>[...document.querySelectorAll('.editor_tag .txt_tag>a:first-child')].some(a=>a.textContent.trim()==='#'+t);
 const tg=document.querySelector('#tagText');
 for(const t of d.tags){if(hasTag(t))continue;tg.focus();set(tg,t);await z(150);tg.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',code:'Enter',keyCode:13,which:13,bubbles:true}));await z(250)}
 if(!CM()){const oc=window.confirm;window.confirm=()=>true;document.querySelector('#editor-mode-layer-btn-open').click();await z(500);document.querySelector('#editor-mode-html').click();await z(1800);window.confirm=oc}
